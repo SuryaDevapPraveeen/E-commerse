@@ -1,0 +1,17 @@
+{% extends "shop/base.html" %}
+{% block content %}
+<div class="container checkout-form">
+    <h2>Checkout</h2>
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">Place order</button>
+    </form>
+    <div class="order-summary">
+        <h3>Order Summary</h3>
+        <p>Items: {{ cart|length }}</p>
+        <p>Total: ${{ cart.get_total_price }}</p>
+        <p class="payment-note">Online payment orders are confirmed instantly. Cash on Delivery orders remain pending until delivery.</p>
+    </div>
+</div>
+{% endblock %}

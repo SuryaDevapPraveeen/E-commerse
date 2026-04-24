@@ -1,0 +1,17 @@
+{% extends "shop/base.html" %}
+{% block content %}
+<div class="container order-success">
+    <h2>Order Confirmed</h2>
+    <p>Thank you {{ order.first_name }}! Your order has been placed successfully.</p>
+    <p>Order number: <strong>#{{ order.id }}</strong></p>
+    <p>Payment method: <strong>{{ order.get_payment_method_display }}</strong></p>
+    <p>Payment status: <strong>{{ order.payment_status|title }}</strong></p>
+    {% if order.payment_method == "ONLINE" and order.payment_status != "COMPLETED" %}
+        <p>Your payment is still pending. Please complete it to finalize your order.</p>
+        <a class="button" href="{% url 'shop:payment_process' order_id=order.id %}">Complete payment</a>
+    {% else %}
+        <p>We will send a confirmation to {{ order.email }}.</p>
+        <a class="button" href="{% url 'shop:product_list' %}">Continue shopping</a>
+    {% endif %}
+</div>
+{% endblock %}

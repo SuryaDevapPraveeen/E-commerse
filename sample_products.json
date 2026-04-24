@@ -1,0 +1,84 @@
+{
+  "products": [
+    {
+      "name": "4K Webcam",
+      "slug": "4k-webcam",
+      "description": "Professional 4K webcam with auto-focus and low-light correction for streaming and video calls.",
+      "price": 179.99,
+      "stock": 40,
+      "category": "Electronics"
+    },
+    {
+      "name": "Bluetooth Headset",
+      "slug": "bluetooth-headset",
+      "description": "Comfortable wireless headset with superior sound quality and long battery life.",
+      "price": 89.99,
+      "stock": 55,
+      "category": "Electronics"
+    },
+    {
+      "name": "Smart Light Bulb",
+      "slug": "smart-light-bulb",
+      "description": "WiFi-enabled smart bulb with color changing and voice control compatibility.",
+      "price": 24.99,
+      "stock": 120,
+      "category": "Gadgets"
+    },
+    {
+      "name": "Cable Organizer",
+      "slug": "cable-organizer",
+      "description": "Keep your workspace tidy with this adjustable cable management solution.",
+      "price": 14.99,
+      "stock": 200,
+      "category": "Accessories"
+    },
+    {
+      "name": "Wireless Router",
+      "slug": "wireless-router",
+      "description": "High-speed WiFi 6 router with mesh networking capabilities for whole-home coverage.",
+      "price": 249.99,
+      "stock": 15,
+      "category": "Electronics"
+    },
+    {
+      "name": "Phone Tripod",
+      "slug": "phone-tripod",
+      "description": "Adjustable tripod stand perfect for vlogging, selfies, and video recording.",
+      "price": 34.99,
+      "stock": 75,
+      "category": "Accessories"
+    },
+    {
+      "name": "Gaming Headset",
+      "slug": "gaming-headset",
+      "description": "Professional gaming headset with surround sound and noise-canceling microphone.",
+      "price": 119.99,
+      "stock": 35,
+      "category": "Gadgets"
+    },
+    {
+      "name": "SSD External Drive",
+      "slug": "ssd-external-drive",
+      "description": "Fast and reliable 1TB external SSD for data backup and portable storage.",
+      "price": 149.99,
+      "stock": 28,
+      "category": "Electronics"
+    },
+    {
+      "name": "Desk Lamp",
+      "slug": "desk-lamp",
+      "description": "LED desk lamp with adjustable brightness and USB charging port.",
+      "price": 49.99,
+      "stock": 65,
+      "category": "Accessories"
+    },
+    {
+      "name": "Smart Thermostat",
+      "slug": "smart-thermostat",
+      "description": "Energy-saving smart thermostat with remote control and scheduling features.",
+      "price": 199.99,
+      "stock": 22,
+      "category": "Gadgets"
+    }
+  ]
+}

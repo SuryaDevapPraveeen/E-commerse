@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Electronics Gadgets Store</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'shop/css/styles.css' %}">
+</head>
+<body data-user-id="{% if user.is_authenticated %}{{ user.id }}{% endif %}">
+<header>
+    <div class="hero">
+        <h1>Electronics Gadgets Store</h1>
+        <p>Find top electronics and gadget deals.</p>
+    </div>
+    <nav>
+        <a href="{% url 'shop:product_list' %}">Home</a>
+        <a href="{% url 'shop:cart_detail' %}">Cart{% if cart_count %} ({{ cart_count }}){% endif %}</a>
+        {% if user.is_authenticated %}
+            <a href="{% url 'shop:order_history' %}">My Orders</a>
+            <a href="{% url 'shop:logout' %}">Logout</a>
+        {% else %}
+            <a href="{% url 'shop:login' %}">Login</a>
+            <a href="{% url 'shop:register' %}">Sign up</a>
+        {% endif %}
+    </nav>
+</header>
+<main>
+    {% block content %}{% endblock %}
+</main>
+<footer>
+    <p>&copy; 2026 Electronics Gadgets Store</p>
+</footer>
+<script src="{% static 'shop/js/realtime.js' %}"></script>
+</body>
+</html>

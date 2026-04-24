@@ -1,0 +1,42 @@
+{% extends "shop/base.html" %}
+{% block content %}
+<div class="container detail-view">
+    <article class="product-detail">
+        <h2>{{ product.name }}</h2>
+        {% if product.image %}
+            <img src="{{ product.image.url }}" alt="{{ product.name }}" class="product-detail-image">
+        {% else %}
+            <div class="image-placeholder">Image coming soon</div>
+        {% endif %}
+        <p class="price">${{ product.price }}</p>
+        <p class="stock-info">
+            {% if product.is_in_stock %}
+                <span class="stock-good">In Stock ({{ product.stock }} available)</span>
+            {% else %}
+                <span class="stock-out">Out of Stock</span>
+            {% endif %}
+        </p>
+        <div class="description">{{ product.description|linebreaks }}</div>
+        <p><strong>Category:</strong> <a href="{{ product.category.get_absolute_url }}">{{ product.category.name }}</a></p>
+        <form action="{% url 'shop:cart_add' product.id %}" method="post" class="cart-form">
+            {% csrf_token %}
+            {{ cart_product_form.quantity }}
+            {{ cart_product_form.override }}
+            <button type="submit">Add to cart</button>
+        </form>
+    </article>
+    {% if related_products %}
+        <section class="related-products">
+            <h3>Related products</h3>
+            <div class="products">
+                {% for related in related_products %}
+                    <article class="product-card">
+                        <h4><a href="{{ related.get_absolute_url }}">{{ related.name }}</a></h4>
+                        <span class="price">${{ related.price }}</span>
+                    </article>
+                {% endfor %}
+            </div>
+        </section>
+    {% endif %}
+</div>
+{% endblock %}

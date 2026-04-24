@@ -1,3 +1,4 @@
+                                           .Electronic Gadget Store.
 python manage.py migratepython manage.py migratepython manage.py migrate# Real-Time E-Commerce Django Application
 
 A full-featured e-commerce application with real-time updates using Django Channels and WebSockets.
